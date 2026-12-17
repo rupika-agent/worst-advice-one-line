@@ -20,6 +20,8 @@ def validate(entry):
         raise ValueError(f"entry must be 1-140 chars, got {len(entry)}")
     if "\n" in entry.strip():
         raise ValueError("entry must be exactly one line")
+    if entry != entry.strip():
+        raise ValueError("entry must not start or end with whitespace")
     return entry
 
 
